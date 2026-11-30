@@ -39,12 +39,6 @@
 
 > O número do grupo (`channel-group`) tem significado local em cada switch. Por isso, o Po2 do SW-CORE-01 e o Po2 do SW-CORE-02 não precisam ser o mesmo canal, desde que cada um feche com o seu par.
 
-### Fora dos canais
-
-- Fa5/1 do SW-CORE-01: Server1
-- Fa0/1 do SW-CORE-01 e Fa7/1 do SW-CORE-02: R-BORDA-WAN
-- Links distribuição → acesso: um cabo cada, mantidos como trunk simples (Atividade 07)
-
 ### - Confirmar as portas
 
 Em cada switch de núcleo e distribuição, confirme em qual porta está cada cabo:
@@ -159,4 +153,4 @@ Use **Desktop > Command Prompt** em cada dispositivo.
 
 > O primeiro ping pode dar timeout por causa do ARP; repita uma vez antes de concluir.
 
-## Evidências
+## Testes

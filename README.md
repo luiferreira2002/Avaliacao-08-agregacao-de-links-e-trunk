@@ -1,23 +1,4 @@
-# Ambiente hierárquico: agregação de links com EtherChannel (Atividade 08)
-
-Guia prático para configurar a agregação de links (EtherChannel) entre os switches de distribuição e núcleo (Core), e entre os dois núcleos, no Cisco Packet Tracer.
-
-**Arquivo da simulação:** `Aula_de_switches_16_10.pkt`
-**Curso:** Redes de Computadores, IFRO
-**Disciplina:** Comutação de Redes Locais
-
-## Sumário
-
-- [Visão geral da topologia](#visão-geral-da-topologia)
-- [Conceitos: EtherChannel](#conceitos-etherchannel)
-- [Objetivo](#objetivo)
-- [Mapeamento das interfaces](#mapeamento-das-interfaces)
-- [Passo a passo](#passo-a-passo)
-- [Comandos usados](#comandos-usados)
-- [Verificação](#verificação)
-- [Problemas comuns](#problemas-comuns)
-- [Testes de conectividade e redundância](#testes-de-conectividade-e-redundância)
-- [Evidências](#evidências)
+# Atividade 08: Agregação de links e trunk
 
 ## Visão geral da topologia
 
@@ -29,7 +10,9 @@ Guia prático para configurar a agregação de links (EtherChannel) entre os swi
 | Acesso (Edge) | SW-EDGE-01 a SW-EDGE-04 (Cisco 2960-24TT) |
 | Dispositivos finais | PC1 a PC4, Laptop1 a Laptop4, Server1 |
 
-![Topologia](diagrama.png)
+## Topologia 
+
+<img width="914" height="632" alt="Captura de tela 2026-11-29 174257" src="https://github.com/user-attachments/assets/73a18954-51a9-4859-82c9-a9abb9e39e9a" />
 
 ## Conceitos: EtherChannel
 

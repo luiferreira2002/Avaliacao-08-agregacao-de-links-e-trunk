@@ -131,6 +131,4 @@ Use **Desktop > Command Prompt** em cada dispositivo.
 | 3 | PC1 | `tracert 192.168.10.4` | Um salto (camada 2) |
 | 4 | PC1 | `ping 192.168.20.1` | Falha (VLANs diferentes) |
 
-> O primeiro ping pode dar timeout por causa do ARP; repita uma vez antes de concluir.
-
 ## Testes

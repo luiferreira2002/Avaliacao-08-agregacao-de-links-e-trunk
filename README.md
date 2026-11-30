@@ -45,16 +45,7 @@
 - Fa0/1 do SW-CORE-01 e Fa7/1 do SW-CORE-02: R-BORDA-WAN
 - Links distribuição → acesso: um cabo cada, mantidos como trunk simples (Atividade 07)
 
-### VLANs permitidas nos trunks dos canais
-
-| ID | Nome |
-|---|---|
-| 10 | ALUNOS |
-| 20 | VISITANTES |
-
-## Passo a passo
-
-### Passo 1: confirmar as portas
+### - Confirmar as portas
 
 Em cada switch de núcleo e distribuição, confirme em qual porta está cada cabo:
 
@@ -64,7 +55,7 @@ show cdp neighbors
 
 Um `channel-group` aplicado na porta errada gera um canal que não fecha.
 
-### Passo 2: SW-CORE-01
+### SW-CORE-01
 
 ```
 enable
@@ -86,7 +77,7 @@ interface port-channel 2
 copy running-config startup-config
 ```
 
-### Passo 3: SW-CORE-02
+### SW-CORE-02
 
 ```
 enable
@@ -108,7 +99,7 @@ interface port-channel 2
 copy running-config startup-config
 ```
 
-### Passo 4: SW-DIST-01 e SW-DIST-02 (mesmo bloco)
+### SW-DIST-01 e SW-DIST-02 (mesmo bloco)
 
 ```
 enable
@@ -123,11 +114,7 @@ interface port-channel 2
 copy running-config startup-config
 ```
 
-### Passo 5: aguardar a convergência
-
-Configure os quatro switches em sequência, sem pausas longas, pois o modo `on` precisa estar ativo nos dois lados. Depois, espere cerca de 1 minuto até o spanning tree estabilizar e os cabos ficarem verdes na topologia.
-
-## Comandos usados
+## - Comandos usados
 
 | Comando | Função |
 |---|---|
@@ -139,7 +126,7 @@ Configure os quatro switches em sequência, sem pausas longas, pois o modo `on` 
 | `show etherchannel summary` | Resume os canais, o estado e as portas de cada um |
 | `show interfaces trunk` | Lista as portas e port-channels em trunk |
 
-## Verificação
+## - Verificação
 
 Em cada switch de núcleo e distribuição:
 
@@ -159,17 +146,7 @@ Resultado esperado:
 
 Legenda das flags: **S** = Layer 2, **U** = em uso, **P** = porta no port-channel. O campo *Number of channel-groups in use* deve ser 2 nos núcleos e 1 nas distribuições.
 
-## Problemas comuns
-
-| Sintoma | Causa provável | Ação |
-|---|---|---|
-| Flag `SD` ou porta `(D)` | O outro lado não foi configurado, ou as portas têm modo/VLAN diferentes | Conferir o `channel-group` nos dois extremos |
-| Flag `(I)` | A porta não entrou no canal | Verificar o número do grupo e o `mode on` dos dois lados |
-| Porta em `err-disabled` | Configuração inconsistente durante a montagem | `shutdown` e `no shutdown` na porta, depois de acertar os dois lados |
-| Comando rejeitado | O modelo do switch não suporta EtherChannel | Trocar o switch por um 2960 ou 3560 |
-| Canal formado, mas sem trunk | Falta `switchport mode trunk` no port-channel | Reaplicar o bloco da interface port-channel |
-
-## Testes de conectividade e redundância
+## - Testes de conectividade e redundância
 
 Use **Desktop > Command Prompt** em cada dispositivo.
 
@@ -182,21 +159,4 @@ Use **Desktop > Command Prompt** em cada dispositivo.
 
 > O primeiro ping pode dar timeout por causa do ARP; repita uma vez antes de concluir.
 
-### Teste de redundância
-
-1. No PC1, execute `ping -t 192.168.10.4` e deixe o comando rodando.
-2. Na topologia, apague um dos cabos de um dos canais (por exemplo, um dos quatro entre os núcleos).
-3. O esperado é perder 1 ou 2 pacotes e voltar a responder, pois o tráfego segue pelos demais cabos do canal.
-4. Registre o resultado, reconecte o cabo nas mesmas portas e interrompa o ping com `Ctrl+C`.
-5. Confirme com `show etherchannel summary` que todas as portas voltaram para `(P)`.
-
 ## Evidências
-
-- [ ] `show etherchannel summary` dos quatro switches de núcleo e distribuição
-- [ ] `show interfaces trunk` dos quatro switches de núcleo e distribuição
-- [ ] Topologia com todos os cabos entre núcleos e entre núcleo e distribuição verdes
-- [ ] Ping entre dispositivos da mesma VLAN em ramos opostos
-- [ ] `tracert` com um salto
-- [ ] Ping entre VLANs diferentes falhando
-- [ ] `ping -t` com um cabo do canal desconectado, mostrando poucos pacotes perdidos
-- [ ] `show etherchannel summary` depois de reconectar o cabo

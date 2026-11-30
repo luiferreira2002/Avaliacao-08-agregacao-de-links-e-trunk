@@ -132,3 +132,8 @@ Use **Desktop > Command Prompt** em cada dispositivo.
 | 4 | PC1 | `ping 192.168.20.1` | Falha (VLANs diferentes) |
 
 ## Testes
+
+<img width="631" height="824" alt="Captura de tela 2026-11-30 001729" src="https://github.com/user-attachments/assets/84e27051-cd63-4147-ab37-eca9e1fcae31" />
+<img width="627" height="821" alt="Captura de tela 2026-11-30 001539" src="https://github.com/user-attachments/assets/aaf35a74-e970-44e7-997a-156b770cc80e" />
+<img width="476" height="262" alt="Captura de tela 2026-11-30 001334" src="https://github.com/user-attachments/assets/6bcfd8bf-d017-486f-8ecd-6bf3324847e2" />
+<img width="470" height="260" alt="Captura de tela 2026-11-30 001409" src="https://github.com/user-attachments/assets/502effe5-d171-42b9-95aa-114a7263309c" />

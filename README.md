@@ -120,17 +120,6 @@ copy running-config startup-config
 | `show etherchannel summary` | Resume os canais, o estado e as portas de cada um |
 | `show interfaces trunk` | Lista as portas e port-channels em trunk |
 
-Resultado esperado:
-
-| Switch | `show etherchannel summary` | `show interfaces trunk` |
-|---|---|---|
-| SW-CORE-01 | Po1(SU) com 4 portas (P) e Po2(SU) com 2 portas (P) | Po1 e Po2 em trunking, VLANs 10 e 20 |
-| SW-CORE-02 | Po1(SU) com 4 portas (P) e Po2(SU) com 2 portas (P) | Po1 e Po2 em trunking, VLANs 10 e 20 |
-| SW-DIST-01 | Po2(SU) com Fa4/1(P) e Fa5/1(P) | Po2 em trunking, VLANs 10 e 20 |
-| SW-DIST-02 | Po2(SU) com Fa4/1(P) e Fa5/1(P) | Po2 em trunking, VLANs 10 e 20 |
-
-Legenda das flags: **S** = Layer 2, **U** = em uso, **P** = porta no port-channel. O campo *Number of channel-groups in use* deve ser 2 nos núcleos e 1 nas distribuições.
-
 ## - Testes de conectividade e redundância
 
 Use **Desktop > Command Prompt** em cada dispositivo.

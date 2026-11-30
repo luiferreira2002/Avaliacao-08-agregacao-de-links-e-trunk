@@ -14,7 +14,7 @@
 
 <img width="914" height="632" alt="Captura de tela 2026-11-29 174257" src="https://github.com/user-attachments/assets/73a18954-51a9-4859-82c9-a9abb9e39e9a" />
 
-## Conceitos: EtherChannel
+## - EtherChannel
 
 - **EtherChannel:** reúne vários links físicos entre dois switches em um único link lógico (*port-channel*). Para o spanning tree, o grupo é um só enlace; assim, nenhuma porta é bloqueada e a capacidade final é a soma das portas.
 - **Capacidade:** com portas Fast Ethernet (100 Mbps), 4 portas formam um canal de 400 Mbps e 2 portas formam um de 200 Mbps. Os valores de 4 Gbps e 2 Gbps do enunciado representam a capacidade planejada: 4 links no canal entre os núcleos e 2 links em cada canal entre núcleo e distribuição.

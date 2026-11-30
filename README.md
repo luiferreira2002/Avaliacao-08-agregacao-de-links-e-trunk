@@ -120,15 +120,6 @@ copy running-config startup-config
 | `show etherchannel summary` | Resume os canais, o estado e as portas de cada um |
 | `show interfaces trunk` | Lista as portas e port-channels em trunk |
 
-## - Verificação
-
-Em cada switch de núcleo e distribuição:
-
-```
-show etherchannel summary
-show interfaces trunk
-```
-
 Resultado esperado:
 
 | Switch | `show etherchannel summary` | `show interfaces trunk` |
